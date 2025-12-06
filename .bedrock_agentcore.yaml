@@ -1,18 +1,18 @@
-default_agent: hyperRed_Agent
+default_agent: src_main
 agents:
-  hyperRed_Agent:
-    name: hyperRed_Agent
-    entrypoint: C:\Users\Settra\Projects\AWS_play\hyperRed\src\main.py
+  BluePanda:
+    name: BluePanda
+    entrypoint: C:/Users/Settra/Projects/AWS_play/hyperRed/src/main.py
     deployment_type: direct_code_deploy
     runtime_type: PYTHON_3_10
-    platform: linux/amd64
+    platform: linux/arm64
     container_runtime: null
     source_path: C:\Users\Settra\Projects\AWS_play\hyperRed\src
     aws:
-      execution_role: null
-      execution_role_auto_create: true
-      account: null
-      region: null
+      execution_role: arn:aws:iam::018787439748:role/AmazonBedrockAgentCoreSDKRuntime-us-east-1-71ad006e3f
+      execution_role_auto_create: false
+      account: 018787439748
+      region: us-east-1
       ecr_repository: null
       ecr_auto_create: false
       s3_path: null
@@ -57,4 +57,62 @@ agents:
     oauth_configuration: null
     api_key_env_var_name: null
     api_key_credential_provider_name: null
-    is_generated_by_agentcore_create: true
+    is_generated_by_agentcore_create: false
+  src_main:
+    name: src_main
+    entrypoint: C:/Users/Settra/Projects/AWS_play/hyperRed/src/main.py
+    deployment_type: direct_code_deploy
+    runtime_type: PYTHON_3_10
+    platform: linux/arm64
+    container_runtime: null
+    source_path: C:\Users\Settra\Projects\AWS_play\hyperRed\src
+    aws:
+      execution_role: arn:aws:iam::018787439748:role/AmazonBedrockAgentCoreSDKRuntime-us-east-1-719a4b3125
+      execution_role_auto_create: false
+      account: 018787439748
+      region: us-east-1
+      ecr_repository: null
+      ecr_auto_create: false
+      s3_path: s3://bedrock-agentcore-codebuild-sources-018787439748-us-east-1
+      s3_auto_create: false
+      network_configuration:
+        network_mode: PUBLIC
+        network_mode_config: null
+      protocol_configuration:
+        server_protocol: HTTP
+      observability:
+        enabled: true
+      lifecycle_configuration:
+        idle_runtime_session_timeout: null
+        max_lifetime: null
+    bedrock_agentcore:
+      agent_id: src_main-F3rkQY8I2E
+      agent_arn: arn:aws:bedrock-agentcore:us-east-1:018787439748:runtime/src_main-F3rkQY8I2E
+      agent_session_id: 2004be96-0860-49a2-ba6c-563f03ce2228
+    codebuild:
+      project_name: null
+      execution_role: null
+      source_bucket: null
+    memory:
+      mode: STM_ONLY
+      memory_id: src_main_mem-MRag094JqZ
+      memory_arn: arn:aws:bedrock-agentcore:us-east-1:018787439748:memory/src_main_mem-MRag094JqZ
+      memory_name: src_main_mem
+      event_expiry_days: 30
+      first_invoke_memory_check_done: true
+      was_created_by_toolkit: true
+    identity:
+      credential_providers: []
+      workload: null
+    aws_jwt:
+      enabled: false
+      audiences: []
+      signing_algorithm: ES384
+      issuer_url: null
+      duration_seconds: 300
+    authorizer_configuration: null
+    request_header_configuration: null
+    oauth_configuration: null
+    api_key_env_var_name: null
+    api_key_credential_provider_name: null
+    is_generated_by_agentcore_create: false
